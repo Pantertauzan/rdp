@@ -1,0 +1,10 @@
+RUN ALL AS ADMIN
+
+net user rdp1 rdp1 /add
+net localgroup "Remote Desktop Users" rdp1 /add
+
+cmd:
+wmic UserAccount where "Name='rdp1'" set PasswordExpires=False
+or
+powershell:
+powershell -Command "Set-LocalUser -Name 'rdp1' -PasswordNeverExpires $true"
